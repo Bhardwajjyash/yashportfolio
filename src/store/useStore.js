@@ -8,5 +8,14 @@ export const useStore = create((set) => ({
   isLowPerformance: false,
   setLowPerformance: (isLow) => set({ isLowPerformance: isLow }),
   audioEnabled: false,
-  toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
+  audioMutedByUser: false,
+  setAudioEnabled: (enabled) => set({ audioEnabled: enabled }),
+  toggleAudio: () =>
+    set((state) => {
+      const next = !state.audioEnabled
+      return {
+        audioEnabled: next,
+        audioMutedByUser: !next,
+      }
+    }),
 }))

@@ -122,34 +122,85 @@
      ========================================================================== */
   
   .text-glow-cyan {
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(0, 240, 255, 0.1);
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.35), 0 0 28px rgba(0, 240, 255, 0.14);
   }
 
   .glass-panel {
-    background: linear-gradient(135deg, rgba(10, 14, 23, 0.7) 0%, rgba(2, 4, 10, 0.9) 100%);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(0, 240, 255, 0.15);
-    box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.02), 0 10px 40px rgba(0, 0, 0, 0.6);
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(145deg, rgba(10, 14, 24, 0.72) 0%, rgba(4, 6, 14, 0.88) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 50px rgba(0, 0, 0, 0.55);
+    transition: border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
   
   .glass-panel:hover {
-    border-color: rgba(0, 240, 255, 0.5);
-    box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.1), 0 0 50px rgba(0, 240, 255, 0.2);
+    border-color: rgba(0, 240, 255, 0.38);
+    box-shadow: inset 0 1px 0 rgba(0, 240, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 36px rgba(0, 240, 255, 0.1);
+  }
+
+  .spotlight-card {
+    position: relative;
+  }
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(0, 240, 255, 0.11),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .film-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .nav-link-underline {
+    position: relative;
+  }
+  .nav-link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: var(--color-cyan);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-link-underline:hover::after,
+  .nav-link-underline[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
   .glass-header {
     background: rgba(2, 4, 10, 0.6);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .glass-modal {
-    background: rgba(2, 4, 10, 0.85);
-    backdrop-filter: blur(50px);
-    -webkit-backdrop-filter: blur(50px);
+    background: rgba(2, 4, 10, 0.88);
+    backdrop-filter: blur(36px);
+    -webkit-backdrop-filter: blur(36px);
   }
 
   .hud-corners {
@@ -158,20 +209,25 @@
   .hud-corners::before, .hud-corners::after {
     content: '';
     position: absolute;
-    width: 20px;
-    height: 20px;
-    border: 2px solid var(--color-cyan);
-    opacity: 0.6;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--color-cyan);
+    opacity: 0.45;
     pointer-events: none;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .hud-corners::before {
-    top: -2px; left: -2px;
+    top: -1px; left: -1px;
     border-right: none; border-bottom: none;
   }
   .hud-corners::after {
-    bottom: -2px; right: -2px;
+    bottom: -1px; right: -1px;
     border-left: none; border-top: none;
+  }
+  .hud-corners:hover::before, .hud-corners:hover::after {
+    opacity: 0.9;
+    width: 20px;
+    height: 20px;
   }
 
   /* Linux Mint Terminal Styling */
