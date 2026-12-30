@@ -1,0 +1,129 @@
+.stage:before {
+  height: 100svh;
+  mask-image: linear-gradient(black 85%, transparent);
+}
+.opening {
+  isolation: isolate;
+  overflow: clip;
+}
+.earth-field {
+  top: 50%;
+  width: min(78svh, 61vw);
+  transform: translate(calc(-50% + var(--orbit-x, 0px)), calc(-50% + var(--travel, 0%)))
+    scale(var(--earth-scale, 1));
+  transition: transform 0.42s var(--ease);
+}
+.planet:before {
+  background: linear-gradient(
+    180deg,
+    #00061500 0%,
+    #00021230 28%,
+    #00061788 49%,
+    #00081710 72%,
+    #01112655
+  );
+}
+.orbit {
+  width: 148%;
+  left: -24%;
+  height: 50%;
+  top: 25%;
+  rotate: -19deg;
+}
+.orbit i {
+  right: 9%;
+  top: 15%;
+}
+.satellite {
+  rotate: 19deg;
+  width: 135%;
+  left: -17.5%;
+  top: 27%;
+}
+.satellite i {
+  left: 12%;
+  top: 16%;
+}
+.intro {
+  top: 49%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column-reverse;
+  gap: 2.3svh;
+}
+.intro h1 {
+  text-shadow: 0 5px 32px #0009;
+  white-space: nowrap;
+}
+.intro .role {
+  margin: 0;
+  color: #d2faff;
+  text-shadow: 0 1px 6px black;
+}
+.coordinate {
+  top: 26%;
+}
+.thread {
+  opacity: 0.42;
+  top: 50%;
+  height: 32%;
+  z-index: -1;
+}
+.direct .arrow {
+  color: var(--accent);
+}
+@media (max-aspect-ratio: 10/11) {
+  .bloom {
+    display: none;
+  }
+  .earth-field {
+    width: min(97vw, 60svh);
+  }
+  .intro {
+    top: 49%;
+    gap: 2.2svh;
+  }
+  .intro .role {
+    font-size: clamp(11px, 2.7vw, 16px);
+  }
+  .intro h1 {
+    font-size: min(13.3vw, 10.5svh);
+  }
+  .thread {
+    top: 53%;
+    height: 30%;
+  }
+  .coordinate:not(.right) {
+    display: block;
+    top: max(calc(var(--nav) + 6px), calc(50svh - min(48.5vw, 30svh) - 50px));
+    width: 100%;
+    left: 0;
+    text-align: center;
+  }
+  .direct {
+    font-size: 14px;
+  }
+  .controls {
+    top: calc(100svh - max(14svh, 100px) - env(safe-area-inset-bottom));
+  }
+  .scroll {
+    top: max(6.6svh, 50px);
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .earth-field {
+    width: 70svh;
+  }
+  .intro {
+    top: 50%;
+  }
+  .coordinate {
+    top: 23%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth-field {
+    transform: translate(-50%, -50%);
+  }
+}

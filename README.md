@@ -1,393 +1,81 @@
-# ◈ SYS.ARCHITECT — 3D Holographic Portfolio
+# Yash Bhardwaj · Inside the Build
 
-> **An immersive WebGL portfolio engineered as a digital system interface.**
-> Built with **Next.js, React Three Fiber, Three.js, GSAP, and Tailwind CSS**.
+[Portfolio](https://bhardwajjyash.vercel.app/) · [RowTwine case study](https://bhardwajjyash.vercel.app/projects/rowtwine) · [Verification notes](docs/verification.md)
 
-<p align="center">
-  <a href="https://bhardwajjyash.vercel.app/">
-    <img src="https://img.shields.io/badge/◉_LIVE_PORTFOLIO-00F0FF?style=for-the-badge&logo=vercel&logoColor=white" />
-  </a>
-  <a href="https://github.com/bhardwajjyash/yashportfolio">
-    <img src="https://img.shields.io/badge/SOURCE_CODE-111111?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</p>
+![Portfolio opening with Earth, Hisar and the YB monogram](docs/home.webp)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/NEXT.JS-000000?style=flat-square&logo=next.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/THREE.JS-000000?style=flat-square&logo=three.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/R3F-202020?style=flat-square&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=white" />
-  <img src="https://img.shields.io/badge/TAILWIND-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white" />
-</p>
+The home page opens on Hisar, India. Visitors can jump directly to work, read the engineering walkthrough, explore my studies at BPIT or download my résumé. The MacBook only appears after a visitor opens a project.
 
----
+## Run locally
 
-## `01 // SYSTEM OVERVIEW`
+Use Node.js 20.9 or later and npm. The development and production builds were checked with Node 24.
 
-**SYS.ARCHITECT** is a 3D interactive portfolio designed around a futuristic **system-architecture / holographic interface**.
-
-Instead of presenting projects through conventional cards and sections, the portfolio treats the entire website as an interactive digital environment — combining **real-time planetary rendering, spatial UI, telemetry, cinematic transitions, and a virtual MacBook workspace**.
-
-```text
-┌──────────────────────────────────────────────────────────────┐
-│                    SYS.ARCHITECT v1.0                       │
-├──────────────────────────────────────────────────────────────┤
-│                                                              │
-│   EARTH ENGINE        →   Real-time planetary visualization │
-│   TELEMETRY           →   Geospatial target tracking       │
-│   HOLOGRAPHIC UI      →   Interactive system interface     │
-│   VIRTUAL MAC         →   3D project execution environment │
-│   MOTION ENGINE       →   GSAP + Lenis                     │
-│   WEBGL CORE          →   Three.js + React Three Fiber     │
-│                                                              │
-└──────────────────────────────────────────────────────────────┘
-```
-
----
-
-## `02 // CORE ARCHITECTURE`
-
-### ◉ Real-Time 3D Earth
-
-A custom WebGL Earth rendered using **Three.js + GLSL shaders**.
-
-* Ultra-high-resolution planetary textures
-* Custom atmospheric and surface shaders
-* Dynamic day/night visualization
-* Indian Standard Time synchronized lighting
-* Real-time solar positioning
-* Cinematic planetary presentation
-
-The day/night system is calculated mathematically rather than relying on an external time API.
-
----
-
-### ◉ Geospatial Target Lock
-
-The planetary camera is mathematically oriented toward:
-
-```text
-TARGET
-LATITUDE   → 29.1492° N
-LONGITUDE  → 75.7217° E
-
-LOCATION
-Hisar
-Haryana
-India
-```
-
-A dedicated telemetry pulse identifies the target location while the night hemisphere reveals illuminated urban regions.
-
----
-
-### ◉ Virtual macOS Environment
-
-Projects are presented through a **fully interactive 3D MacBook interface**.
-
-```text
-                    ┌─────────────────────┐
-                    │      PROJECTS       │
-                    │                     │
-                    │   ┌─────────────┐   │
-                    │   │   WEB APP   │   │
-                    │   │             │   │
-                    │   │    LIVE     │   │
-                    │   │   SYSTEM    │   │
-                    │   └─────────────┘   │
-                    └─────────────────────┘
-                             │
-                             ▼
-                       PROJECT ENGINE
-```
-
-The interface transforms project exploration into an interactive desktop-like experience rather than a traditional portfolio grid.
-
----
-
-### ◉ Hybrid Iframe Architecture
-
-The portfolio dynamically determines how external projects should be displayed.
-
-```text
-                    PROJECT REQUEST
-                          │
-                          ▼
-                 ┌──────────────────┐
-                 │   LOAD TARGET     │
-                 └────────┬─────────┘
-                          │
-                 ┌────────▼─────────┐
-                 │ IFRAME AVAILABLE? │
-                 └──────┬─────┬─────┘
-                        │     │
-                      YES      NO
-                        │     │
-                        ▼     ▼
-                  WEB PREVIEW  SECURE
-                              UPLINK
-```
-
-Normal web applications are loaded directly inside the virtual environment.
-
-Restricted platforms such as GitHub, where embedding may be blocked by security headers, are automatically routed to a custom **Secure Uplink** fallback interface.
-
----
-
-### ◉ Cinematic WebGL
-
-The visual system combines multiple rendering techniques:
-
-* WebGL rendering
-* Custom GLSL shaders
-* Bloom
-* Vignette
-* Dynamic lighting
-* Atmospheric effects
-* Depth-based composition
-* GPU-accelerated animations
-
-The objective is to create a cinematic interface while keeping the rendering pipeline optimized for smooth interaction.
-
----
-
-### ◉ Motion Engine
-
-The interface uses **GSAP** and **Lenis** to control motion and scrolling.
-
-```text
-USER INPUT
-    │
-    ▼
-LENIS SCROLL
-    │
-    ▼
-GSAP TIMELINE
-    │
-    ├── UI TRANSITIONS
-    ├── CAMERA MOTION
-    ├── MODAL ANIMATION
-    └── PROJECT INTERACTION
-```
-
-Background physics and animations can dynamically pause when modal interfaces become active, reducing unnecessary GPU work.
-
----
-
-# `03 // TECH STACK`
-
-| Layer           | Technology                                   |
-| --------------- | -------------------------------------------- |
-| Framework       | **Next.js**                                  |
-| Frontend        | **React**                                    |
-| 3D Engine       | **Three.js**                                 |
-| WebGL Framework | **React Three Fiber**                        |
-| 3D Utilities    | **Drei**                                     |
-| Shaders         | **GLSL**                                     |
-| Styling         | **Tailwind CSS**                             |
-| Animation       | **GSAP**                                     |
-| Smooth Scroll   | **Lenis**                                    |
-| Deployment      | **Vercel**                                   |
-| Assets          | **Custom SVG + Ultra-HD Planetary Textures** |
-
----
-
-# `04 // PROJECT ECOSYSTEM`
-
-The portfolio acts as a central interface for a collection of full-stack, AI, and experimental engineering projects.
-
-### `BhejaFry`
-
-**Real-time multiplayer trivia engine**
-
-Real-time multiplayer experience powered by WebSockets and interactive game-state synchronization.
-
-→ https://bhejafry.fun
-
----
-
-### `Yash.Album`
-
-**MERN-based photography platform**
-
-A full-stack social photography platform featuring authentication, profiles, posts, image processing, likes, chat, online presence, and cloud media storage.
-
-→ https://yash-album.onrender.com/
-
----
-
-### `Foggy Vehicle Detection`
-
-**Computer Vision Pipeline**
-
-A computer-vision project focused on vehicle detection under foggy conditions with image dehazing and object-detection workflows.
-
----
-
-### `Plant Disease CNN`
-
-**Deep Learning Classification**
-
-A TensorFlow/Keras convolutional neural network trained for multi-class plant disease recognition.
-
----
-
-### `SAMS Portal`
-
-**Department Management System**
-
-A role-based digital platform designed for academic workflow and departmental operations.
-
----
-
-### `Produtrix`
-
-**Productivity Analytics**
-
-A data-driven productivity and calendar analytics platform integrating Google OAuth and scheduling workflows.
-
----
-
-# `05 // LOCAL INITIALIZATION`
-
-Clone the repository:
-
-```bash
-git clone https://github.com/bhardwajjyash/yashportfolio.git
-```
-
-Navigate into the project:
-
-```bash
-cd yashportfolio
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Open:
+Visit [localhost:3000](http://localhost:3000). No environment variables, account or API keys are required.
 
-```text
-http://localhost:3000
+```sh
+npm run lint
+npm run build
+npm start
 ```
 
----
+## Explore
 
-# `06 // SYSTEM REQUIREMENTS`
+- **Home** uses my original space theme, cyan accents, Orbitron headings and Hisar coordinates. The Earth is a locally rendered globe with CSS depth and pointer motion.
+- **Work** features RowTwine, BhejaFry and SAMS. Yash.Album, Foggy Vehicle Detection, Plant Disease CNN and Produtrix are in the archive.
+- **Project pages** have individual URLs. A closed MacBook rotates into view, opens on its hinge and shows a boot animation before displaying the selected project. Skip with Escape, replay the sequence, or drag the chassis with a mouse and use Reset view. Case study jumps straight to the written walkthrough.
+- **Under the hood** follows a BhejaFry guess from the player to a room event. Adjust the time left for a first-place guess in a 30-second round. The local example uses the game's placement and time rules.
+- **Keyboard** users can tab to the skip link. Press `?` outside a form to open the command menu. Try `whoami`, `work`, `about`, `contact`, `get resume`, `clear` or `help`. Escape closes dialogs.
+- **Audio** starts off. The explicit toggle enables short, original Web Audio effects for the current page session. The site works silently.
+- **Contact** provides a real email link and copy button, direct social profiles and the résumé. There is no form service to configure.
 
-```text
-Node.js    → 18+
-npm        → Latest stable version
-Browser    → WebGL capable
-GPU        → Recommended for optimal 3D experience
-```
+[Mobile home](docs/mobile.webp) · [Project boot](docs/boot.webp) · [RowTwine on desktop](docs/rowtwine.webp) · [Mobile project](docs/project-mobile.webp)
 
-For the intended experience, use a modern Chromium-based browser with hardware acceleration enabled.
+## Content and maintenance
 
----
+| Location | Responsibility |
+| --- | --- |
+| `src/data/projects.js` | Ordered project list, story, evidence, destinations, preview images and featured status |
+| `src/data/profile.js` | Canonical domain, email, social profiles, education and internship |
+| `src/data/academics.js` | Existing semester and annual records, grades and distinctions |
+| `src/app/projects/[slug]/page.js` | Static routes, case studies, metadata and next project |
+| `src/components/ProjectStage.js` | Screen content and project controls |
+| `src/lib/laptop.js` and `projectMotion.js` | Procedural geometry, projection, timing, pointer control and disposal |
+| `src/app/globals.css` | Stylesheet entry point. Base tokens, Earth theme, sections and device rules are imported here. |
+| `src/lib/soundEngine.js` | Short synthesized interface sounds |
 
-# `07 // DESIGN PHILOSOPHY`
+### Add a project
 
-The interface follows a simple principle:
+1. Copy a record in `src/data/projects.js`. Use a unique URL-friendly slug and a verified name, role, category, pitch, stack and flow. Set `featured: true` to include it in selected work. Array order controls navigation.
+2. Fill in `problem`, `approach`, `product`, `system`, `decision`, `challenge` and `result`. Keep unpublished URLs empty. Use `live`, `source` and `docs` only where verified.
+3. Store genuine screenshots as WebP under `public/work`. The current captures are 1440 × 900. Set `images` to pairs such as `[['editor', 'Workflow editor showing four steps']]`. Omit it for a text-based project overview. Featured items use a screenshot and a live URL. Add a matching art rule in `sections.css` if needed.
+4. Check the live site allows iframe embedding before enabling a live screen. Sites that deny framing should use an image linked to the site. Keep externally embedded projects sandboxed and check their authentication requirements.
+5. Run lint and a production build. Visit the generated route directly and through the project link. Check the mobile layout, open the fallback with reduced motion, and verify the canonical URL and sitemap. The static route generator and sitemap read the list automatically.
 
-> **Don't make the portfolio look like a portfolio.**
+### Projection and loading
 
-Every major interaction is treated as part of a digital operating environment.
+The outer case measures 16 × 10.35 model units. Subtracting the side edges, top bezel and chin gives 15.50 × 9.69. A single transform maps a 1550 × 969 CSS viewport to that surface at 100 pixels per model unit. Device pixel ratio only changes the canvas resolution. The previous outer-shell aspect ratio and fixed borders produced a different usable screen at each size.
 
-```text
-TRADITIONAL PORTFOLIO
-        │
-        ├── Hero
-        ├── About
-        ├── Projects
-        └── Contact
+The homepage has no laptop canvas. Three.js loads on project pages. A frame loop runs during the launch and on demand for inspection. Static text, screenshots and project links remain available on the reduced-motion and non-WebGL paths. Context loss and the setup timeout also switch to the flat view. The animated light is part of the boot sequence.
 
-              ↓
+### Project evidence and limitations
 
-SYS.ARCHITECT
-        │
-        ├── GLOBAL SYSTEM
-        ├── PLANETARY TELEMETRY
-        ├── PROJECT NODES
-        ├── VIRTUAL WORKSPACE
-        └── SECURE UPLINK
-```
+- [RowTwine](https://rowtwine.vercel.app/) documents its [workflow blocks](https://rowtwine.vercel.app/#/docs) and [on-device processing](https://rowtwine.vercel.app/#/privacy). The live sample produced 1,248 input rows, 1,186 unique orders and 876 paid orders. These are sample row counts. Its framing policy denies embedded pages, so the laptop switches between real homepage and editor captures. A separate five-row example runs locally and exports CSV.
+- [BhejaFry](https://bhejafry.fun/), [SAMS](https://bpit-portal.vercel.app/) and [Yash.Album](https://yash-album.onrender.com/) can appear live. Opening these projects contacts their respective hosts. Render may need time to start. Authentication and third-party cookies may require opening a separate tab.
+- The [plant demo](https://plant-disease-recognition-by-bhardwajjyash.streamlit.app/) may sleep. The archive uses project summaries where no working public screen was available. No public repository was confirmed for RowTwine, BhejaFry or Produtrix. No public deployment was confirmed for Foggy Vehicle Detection or Produtrix.
+- Public source links are included for [SAMS](https://github.com/Bhardwajjyash/BPIT_Portal), [Yash.Album](https://github.com/Bhardwajjyash/Yash.Album), [Foggy Vehicle Detection](https://github.com/Bhardwajjyash/foggy-vehicle-detection-) and [Plant Disease CNN](https://github.com/Bhardwajjyash/Plant_disease_recognition).
 
-The goal is to merge **engineering + visual design + interaction** into one cohesive experience.
+## Deployment
 
----
+The existing Next.js deployment can build with `npm run build`. The homepage, project pages, robots file and sitemap are prerendered. Use the Next.js preset on a compatible host such as the existing Vercel project. Default Next.js image optimization needs a compatible runtime. There is no custom application server or paid API. Free plans may limit traffic, builds or image transformations and may change. The portfolio domain is set in `profile.js`.
 
-# `08 // PERFORMANCE`
+## Assets and credits
 
-The experience is designed around GPU-conscious rendering and selective animation.
-
-Key optimization strategies include:
-
-* Controlled WebGL rendering
-* Conditional animation loops
-* Dynamic background physics
-* Efficient asset loading
-* GPU-accelerated transforms
-* Modal-based animation suspension
-* Optimized external project loading
-
----
-
-# `09 // DEPLOYMENT`
-
-The production build is deployed through **Vercel's global infrastructure**.
-
-### Live System
-
-**https://bhardwajjyash.vercel.app/**
-
-### Source
-
-**https://github.com/bhardwajjyash/yashportfolio**
-
----
-
-# `10 // ARCHITECT`
-
-**Yash Bhardwaj**
-
-Full-Stack • AI • WebGL • Creative Engineering
-
-```text
-┌──────────────────────────────────────┐
-│                                      │
-│       Y A S H   B H A R D W A J     │
-│                                      │
-│       FULL-STACK AI ENGINEER         │
-│                                      │
-│       WEB  /  AI  /  3D  /  ML      │
-│                                      │
-└──────────────────────────────────────┘
-```
-
-### Connect
-
-**GitHub**
-https://github.com/bhardwajjyash
-
-**Portfolio**
-https://bhardwajjyash.vercel.app/
-
----
-
-<p align="center">
-
-`SYSTEM STATUS: ONLINE`
-
-**◉ ENGINEERED WITH CODE + CURIOSITY**
-
-</p>
+- The portrait, résumé, project details and existing device emblem come from the original portfolio. The emblem is an Apple trademark used to identify the device. The personal YB monogram, orbital paths, coil, star field, shader, laptop geometry and interface sounds were made for this design.
+- The globe was rendered from the original portfolio's three-globe [day](https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg) and [night](https://unpkg.com/three-globe/example/img/earth-night.jpg) maps. See [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-2002/) for the Earth imagery and credits.
+- The screenshots are captures of the linked applications. Their branding belongs to the respective projects. No reference-site artwork or music is included.
+- Orbitron, Geist and IBM Plex Mono are served locally through Fontsource under the SIL Open Font License. Three.js uses the MIT license. Copies are in [public/licenses](public/licenses).
