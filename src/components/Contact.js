@@ -42,19 +42,20 @@ export default function Contact() {
   return (
     <footer className="block contact" id="contact-section">
       <div className="between">
-        <Chapter index="06">Get in touch</Chapter>
+        <Chapter index="04">Contact</Chapter>
         <span className="mono">Hisar, IN &nbsp; {time}</span>
       </div>
       <h2>
-        Let’s build
+        Get in
         <br />
-        something<span>.</span>
+        touch<span>.</span>
       </h2>
       <svg className="signature" aria-hidden="true" viewBox="0 0 600 480" fill="none">
         <path
           d="M600 32C468 38 516 215 409 214L329 214L328 333C430 373 463 233 341 250C455 222 386 117 330 145L227 267L173 125C87 185 171 275 227 267L226 337C226 415 47 397 0 469"
           stroke="currentColor"
           strokeWidth="5"
+          pathLength="1"
           strokeLinecap="round"
         />
       </svg>

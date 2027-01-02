@@ -48,7 +48,7 @@ export function launch(stage, view, finish) {
     start ??= now
     const next = Math.min(1, (now - start) / duration)
     if (p < 0.4 && next >= 0.4) sound('hinge')
-    if (p < 0.72 && next >= 0.72) sound('enter')
+    if (p < 0.72 && next >= 0.72) sound('boot')
     p = next
     stage.dataset.state = p < 0.4 ? 'flight' : p < 0.7 ? 'opening' : 'boot'
     if (p < 1) {

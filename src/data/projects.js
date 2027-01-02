@@ -58,7 +58,7 @@ export const projects = [
     challenge:
       'A player can reconnect halfway through a question. The join handler checks whether the round is active or ended and sends the corresponding state so the returning screen can catch up.',
     result:
-      'A correct guess changes the shared score and sends a separate confirmation to the guesser. Try the scoring example below to see why an earlier answer earns more points.',
+      'A correct guess changes the shared score and sends a separate confirmation to the guesser.',
     flow: ['Guess', 'Round check', 'Score update', 'Room event'],
   },
   {

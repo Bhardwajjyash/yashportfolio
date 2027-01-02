@@ -5,41 +5,48 @@ The production build was served on loopback and tested in headless Microsoft Edg
 ## Checks performed
 
 - `npm run lint` passed. `npm run build` generated the homepage, seven project pages, icons, sitemap and crawler rules.
-- Opened the original site at 1440 × 900 and 390 × 844. The previous project iframe filled a shell with fixed borders. The new screen uses the measured inner bounds and a single CSS projection. The homepage loads no laptop canvas.
+- Opened the original site at 1440 × 900 and 390 × 844. The previous project iframe filled a shell with fixed borders. The new screen uses the measured inner bounds and a single CSS projection. The homepage contains one sky canvas and no laptop.
 - Verified viewport width, Earth centring, the projected screen ratio, horizontal and vertical scale, and the screen placement after resizing between portrait and landscape sizes.
 - Captured RowTwine playback at 0%, 25%, 50%, 75% and 100% using a controlled browser clock on desktop and phone. Also watched real-time playback. Checked Escape, replay, mouse rotation, reset and simulated WebGL context loss. The latest interaction is a timed project launch. Native scrolling remains available in both directions.
-- Tested direct case-study URLs, reloads, history navigation, anchors, mobile menu, keyboard shortcuts, dialog dismissal, indexed skills, grades, scoring controls, sound toggle, the résumé download, mailto destination and clipboard. No email was sent.
+- Tested direct case-study URLs, reloads, history navigation, anchors, mobile menu, keyboard shortcuts, dialog dismissal, indexed skills, three grade metrics, sound toggle, the résumé download, mailto destination and the copy handler with an isolated clipboard. No email was sent.
 - Confirmed the five-row RowTwine example reduces to four unique orders and two paid orders, and downloads CSV. Checked real project HTTP destinations and the embedded guest entry screens. Render may show a wake-up screen. Authenticated workflows and third-party app internals were outside the test.
 - Checked reduced motion, JavaScript disabled and forced WebGL unavailability. Ran axe checks on the homepage and RowTwine. Automated checks alone cannot establish full WCAG conformance.
 - Verified the résumé, sharing image, favicon, touch icon, robots and sitemap URLs. An unknown project returns HTTP 404.
 
 ## Screen sizes
 
-320 × 568, 360 × 800, 375 × 667, 390 × 844, 412 × 915, 430 × 932, 768 × 1024, 820 × 1180, 1024 × 768, 1280 × 720, 1366 × 768, 1440 × 900, 1536 × 864, 1920 × 1080, 2560 × 1440, 3440 × 1440 and an additional 844 × 390 landscape check.
+320 × 568, 360 × 800, 375 × 667, 390 × 844, 412 × 915, 430 × 932, 768 × 1024, 820 × 1180, 1024 × 768, 1280 × 720, 1366 × 768, 1440 × 900, 1536 × 864, 1920 × 1080, 2560 × 1440, 3440 × 1440, 844 × 390 and 960 × 620. These are viewport checks, not benchmarks on physical devices.
+
+## Earth and project checks
+
+- Simulated noon and midnight in India in the browser and compared the day surface, night lights and Hisar position. Checked the sign of the solar elevation at both times across the seasons, including February 29. The clock and Sun use the visitor’s system time. The weather, Moon and ISS are artistic approximations.
+- Exercised the worker and the on-page renderer. Checked the phone requests for the lighter map set, skipped the opening, replayed it, scrolled out of the flight and forced context loss in the on-page renderer. Checked that the reduced-motion and scripting-disabled layouts expose the introduction and work without the loader.
+- Followed the Hisar marker to Work. Used the desktop project selectors, the keyboard command menu, the phone menu and direct anchors. Reviewed the six CGPAs, the six SGPAs, marks for semester three, the three annual scores and the visible line on both screen sizes.
+- Opened RowTwine from the gallery, checked the 1550 × 969 viewport, replayed the device entrance and returned to the project gallery. These tests use the existing project screens. No external accounts or forms were submitted.
 
 ## Local Lighthouse measurements
 
-Lighthouse 13.9.1, mobile defaults, isolated homepage run after moving the decorative coil to a static SVG.
+Lighthouse 13.9.1 with mobile defaults, using the production build on loopback. These are lab results on one Windows machine. A full intro includes the 4.05-second flight after map loading. The paint metrics do not measure the end of that flight.
 
-| Measure | Result |
-| --- | ---: |
-| Performance | 97 |
-| Accessibility | 100 |
-| Best practices | 100 |
-| SEO | 100 |
-| First contentful paint | 0.8 s |
-| Largest contentful paint | 2.3 s |
-| Total blocking time | 120 ms |
-| Cumulative layout shift | 0.001 |
-| Speed index | 1.8 s |
+| Measure | Before background rendering | With worker and lighter phone maps |
+| --- | ---: | ---: |
+| Performance | 62 | 96 |
+| Accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+| First contentful paint | 1.5 s | 1.1 s |
+| Largest contentful paint | 2.4 s | 2.4 s |
+| Total blocking time | 4,490 ms | 150 ms |
+| Cumulative layout shift | 0 | 0.001 |
+| Speed index | 6.2 s | 2.4 s |
 
-Scores vary with machine load. The earlier Earth-only build scored 79 in an isolated run and 70 with other browser tests running. The final measurements apply to the local homepage only. Project pages have separate rendering and external requests.
+The worker run was measured before a final screen-reader label adjustment. Mobile textures total about 584 KB versus 1.50 MB for the desktop set. Results will vary with network, GPU and system load.
 
 ## Visual review
 
-[Home](home.webp) · [Mobile home](mobile.webp) · [Boot](boot.webp) · [RowTwine](rowtwine.webp) · [Mobile project](project-mobile.webp) · [Engineering walkthrough](trace.webp)
+[Home](home.webp) · [Mobile home](mobile.webp) · [Boot](boot.webp) · [RowTwine](rowtwine.webp) · [Mobile project](project-mobile.webp) · [Flight](flight.webp) · [Hisar](hisar.webp) · [Work](work.webp) · [Academic growth](growth.webp)
 
-The first pass fixed responsive sizing, history navigation and the mobile menu. The visual pass restored the original Earth, Orbitron and cyan identity and moved the laptop exclusively to project openings. The final pass addressed heading contrast, fallback behaviour, preview framing, reduced-motion centring and startup cost.
+The close-up follows a projected point on the sphere. The star field, fog, ISS geometry, motion paths and grade plot are generated for this portfolio. The reference pass included [Orchestrated](https://orchestrated.nl/), [UZU](https://nzn.co.jp/en/), [Frantz Lamothe](https://frantz-lamothe.com/) and [JAB.DEV](https://www.joseadrianbuctuanon.dev/). The opening, gallery pacing and immediate navigation take inspiration from those examples. All project screens remain Yash’s own.
 
 ## Design research
 

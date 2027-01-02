@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { practice, experience } from '@/data/profile'
 import { projectFor, casePath } from '@/data/projects'
-import AcademicGrowthChart from './AcademicGrowthChart'
 import { Arrow, Chapter } from './Marks'
 
 const skills = [
@@ -52,9 +51,9 @@ const skills = [
 export default function Developer() {
   return (
     <section className="block about" id="specs-section">
-      <Chapter index="05">About me</Chapter>
+      <Chapter index="02">About me</Chapter>
       <h2 className="headline">
-        The developer<span>.</span>
+        Yash Bhardwaj<span>.</span>
       </h2>
       <div className="profile">
         <figure>
@@ -71,13 +70,13 @@ export default function Developer() {
           </figcaption>
         </figure>
         <div className="bio">
-          <h3>I like the part between a click and what happens next.</h3>
+          <h3>I built software for my own department.</h3>
           <p>
-            For a trivia player, that might be a score that changes before anyone else can guess. For
-            someone working with a private file, it’s knowing where the rows go. I’m Yash, a software
-            developer from Hisar studying IT in New Delhi. I’m looking for roles in software engineering
-            and applied AI.
+            At BPIT, I worked with two other developers on a portal for our IT department. Students
+            needed a way to submit their achievements, and faculty needed to verify them. I worked on
+            the portal features and permissions that give each group its own view.
           </p>
+          <p>I’m looking for roles in software engineering and applied AI.</p>
           <ol>
             {experience.map(([date, title, description]) => (
               <li key={title}>
@@ -87,7 +86,6 @@ export default function Developer() {
               </li>
             ))}
           </ol>
-          <AcademicGrowthChart />
         </div>
       </div>
       <div className="skills">

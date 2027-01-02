@@ -3,5 +3,6 @@
 @import './sections.css';
 @import './responsive.css';
 @import './orbit.css';
-@import './earth.css';
 @import './project-stage.css';
+
+@import './journey.css';

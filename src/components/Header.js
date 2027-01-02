@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Mark, Arrow, Resume } from './Marks'
@@ -7,8 +8,8 @@ import { sound, setSound } from '@/lib/soundEngine'
 
 const links = [
   ['Work', 'work-section'],
-  ['Under the hood', 'under-the-hood'],
   ['About', 'specs-section'],
+  ['Growth', 'growth'],
   ['Contact', 'contact-section'],
 ]
 export default function Header() {
@@ -29,6 +30,7 @@ export default function Header() {
       'download resume.pdf': 'resume',
       work: 'work-section',
       about: 'specs-section',
+      growth: 'growth',
       contact: 'contact-section',
     }
     if (key === 'clear') {
@@ -45,7 +47,7 @@ export default function Header() {
       menu.current.querySelector(a).click()
       return
     }
-    reply('Try whoami, work, about, contact, get resume or clear.')
+    reply('Try whoami, work, about, growth, contact, get resume or clear.')
   }
   useEffect(() => {
     function shortcut(e) {
@@ -101,20 +103,22 @@ export default function Header() {
   return (
     <>
       <header ref={header} className="top">
-        <Link className="home" href="/#top" aria-label="Yash Bhardwaj home">
-          <Mark />
+        <Link className="home" href="/#top">
+          <Image src="/yash.webp" width={44} height={44} alt="" />
+          <span>
+            Yash Bhardwaj <small>Software developer</small>
+          </span>
+          <b className="visually-hidden">Home</b>
         </Link>
         <nav aria-label="Main">
-          {links
-            .filter((_, i) => i !== 1)
-            .map(([label, id]) => (
-              <a key={id} className="link" href={'/#' + id}>
-                <span className="mono" aria-hidden="true">
-                  {id === 'work-section' ? '01' : id === 'specs-section' ? '02' : '03'}
-                </span>
-                {label}
-              </a>
-            ))}
+          {links.map(([label, id], i) => (
+            <a key={id} className="link" href={'/#' + id}>
+              <span className="mono" aria-hidden="true">
+                0{i + 1}
+              </span>
+              {label}
+            </a>
+          ))}
         </nav>
         <div className="tools">
           <button

@@ -7,7 +7,6 @@ import { Resources } from '@/components/Projects'
 import { Arrow } from '@/components/Marks'
 import ProjectStage from '@/components/ProjectStage'
 import Cleanup from '@/components/Cleanup'
-import Trace from '@/components/Trace'
 import Contact from '@/components/Contact'
 
 export const dynamicParams = false
@@ -104,7 +103,6 @@ export default async function Case({ params }) {
             )}
           </div>
         </div>
-        {p.slug === 'bhejafry' && <Trace compact />}
       </article>
       <Link href={casePath(next)} className="next-case block" data-case="">
         <span className="mono">Next project</span>

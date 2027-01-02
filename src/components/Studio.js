@@ -1,127 +1,122 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { Arrow, Star, Resume } from './Marks'
-import { github, linkedin } from '@/data/profile'
+import { Arrow, Mark, Resume } from './Marks'
 import { mountStudio } from '@/lib/studioController'
 
-function Thread() {
+function Eclipse() {
   return (
-    <svg className="thread" viewBox="0 0 1440 440" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <path
-          id="wire"
-          d="M-20 110 C140 118 115 352 297 327 S562 89 864 170 S1217 395 1281 227 C1325 111 1216 104 1221 174 S1335 278 1470 106"
-        />
-        <linearGradient id="beam">
-          <stop stopColor="#024887" />
-          <stop offset=".09" stopColor="#008dcc" />
-          <stop offset=".17" stopColor="#89ffff" />
-          <stop offset=".22" stopColor="#05e6ff" />
-          <stop offset=".65" stopColor="#1754a5" />
-          <stop offset=".81" stopColor="#00beff" />
-          <stop offset=".88" stopColor="#99ffff" />
-          <stop offset=".94" stopColor="#06d9f4" />
-          <stop offset="1" stopColor="#073e93" />
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke="url(#beam)">
-        <use href="#wire" strokeWidth="10" className="bloom" />
-        <use href="#wire" strokeWidth="2" />
-        <use href="#wire" strokeWidth="1" stroke="#b2faff" opacity=".68" />
-      </g>
-    </svg>
+    <div className="loader" aria-hidden="true">
+      <div className="loader-sky" />
+      <div className="eclipse">
+        <svg viewBox="0 0 200 200" className="scale">
+          <circle cx="100" cy="100" r="98" pathLength="120" strokeDasharray=".12 .88" />
+          <circle cx="100" cy="100" r="93" pathLength="100" className="measure" />
+        </svg>
+        <div className="corona">
+          <i />
+        </div>
+        <Mark />
+      </div>
+      <div className="loading mono">
+        Loading orbit <span>00%</span>
+      </div>
+    </div>
   )
 }
+
+function Clock() {
+  return (
+    <span className="clock" suppressHydrationWarning>
+      India · IST
+    </span>
+  )
+}
+
 export default function Studio() {
   const root = useRef()
   useEffect(() => mountStudio(root.current), [])
   return (
-    <section className="studio" ref={root} id="hero-section" aria-label="Inside the build">
+    <section className="studio" ref={root} id="hero-section" aria-label="Yash Bhardwaj">
+      <div id="inside" />
       <div className="stage">
-        <div className="opening">
-          <div className="earth-field" aria-hidden="true">
-            <div className="planet">
-              <i />
-            </div>
-            <div className="orbit">
-              <i />
-            </div>
-            <div className="orbit satellite">
-              <i />
-            </div>
-          </div>
-          <div className="intro">
-            <div className="role mono">
-              <i />
-              Software Developer
-              <i />
-            </div>
-            <h1>
-              <span>Yash</span> Bhardwaj
-              <Star />
-            </h1>
-          </div>
-          <Thread />
-          <span className="coordinate mono">
-            Hisar, IN <br />
-            29.15° N &nbsp;75.72° E
-          </span>
-          <span className="coordinate right mono">
-            01 &nbsp; / &nbsp; 06
-            <br />
-            Software · AI
-          </span>
-        </div>
-        <div className="controls">
-          <a href="#work-section" className="pill white">
-            View work <Arrow dir="down-right" />
-          </a>
-          <a className="scroll mono" href="#inside">
-            <span className="mouse" />
-            Scroll to explore
-          </a>
-          <a href="#contact-section" className="direct">
-            Contact me <Arrow />
-          </a>
-        </div>
-
-        <div className="screen" id="inside" tabIndex="-1">
-          <div className="inside-copy">
-            <div className="mono">
-              <b />
-              02 &nbsp; / &nbsp; Yash Bhardwaj · Software Developer
-            </div>
-            <h2>
-              Inside
-              <br />
-              the build.
-            </h2>
-            <p>
-              I build tools that keep your files private and games that keep a roomful of players in
-              sync.
-            </p>
-            <div className="actions">
-              <a href="#work-section" className="pill">
-                Selected work <Arrow dir="down-right" />
-              </a>
-              <Resume className="link">Download résumé</Resume>
-            </div>
-            <div className="social">
-              <a href="#contact-section">
-                Contact me <Arrow />
-              </a>
-              <a href={github}>
-                GitHub <Arrow />
-              </a>
-              <a href={linkedin}>
-                LinkedIn <Arrow />
-              </a>
-            </div>
-          </div>
-          <div className="sculpture">
-            <div className="coil" aria-hidden="true" />
+        <div className="cosmos" aria-hidden="true">
+          <div className="poster" />
+          <canvas />
+          <div className="marker">
+            <svg className="bearing" viewBox="-100 -100 200 200" fill="none" stroke="currentColor">
+              <circle r="86" strokeWidth=".35" opacity=".65" />
+              <circle r="82" pathLength="180" strokeWidth="2" strokeDasharray=".21 .79" />
+              <circle r="80" pathLength="12" strokeWidth="6" strokeDasharray=".019 .981" />
+              <path d="M-100 0h29M100 0H71M0 -100v29M0 100V71" strokeWidth=".5" />
+              <path d="M0 -93l-2 5h4z" fill="currentColor" />
+            </svg>
+            <span />
           </div>
         </div>
+        <div className="mask" />
+        <div className="identity">
+          <h1 aria-label="Yash Bhardwaj">
+            <span>Yash</span> <span>Bhardwaj</span>
+          </h1>
+          <div className="role mono">Software developer</div>
+        </div>
+        <div className="deck mono">
+          <a className="record" href="#growth">
+            <span>
+              Academic growth <Arrow />
+            </span>
+            <strong>
+              8.16 <small>CGPA</small>
+            </strong>
+            <span>6 semesters · 9.00 peak SGPA</span>
+          </a>
+          <a className="descend" href="#inside">
+            Scroll to Hisar <i />
+          </a>
+          <div className="local">
+            <a href="#inside">
+              <i />
+              Hisar, India <Clock />
+            </a>
+            <button type="button" className="replay js-only">
+              <svg
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
+                <path d="M3 3v5h5M3.2 8a7 7 0 1 1 .2 4" />
+              </svg>
+              Replay intro
+            </button>
+          </div>
+        </div>
+        <div className="origin" id="origin">
+          <div className="mono">29° 08′ 57″ N &nbsp; / &nbsp; 75° 43′ 18″ E</div>
+          <h2>
+            Hisar<span>.</span>
+          </h2>
+          <div className="mono">
+            Haryana, India &nbsp; <Clock />
+          </div>
+          <p>
+            I’m Yash, a software developer from Hisar studying IT in New Delhi. I build multiplayer
+            games, data tools and computer vision projects.
+          </p>
+          <div className="actions">
+            <a className="pill" href="#work-section">
+              View work <Arrow dir="down-right" />
+            </a>
+            <Resume className="link">Résumé</Resume>
+          </div>
+        </div>
+        <Eclipse />
+        <button type="button" className="skip-intro mono js-only">
+          Skip intro <Arrow dir="right" />
+        </button>
       </div>
     </section>
   )
