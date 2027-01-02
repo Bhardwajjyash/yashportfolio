@@ -72,8 +72,8 @@ export function flightAudio(t) {
   }
   if (!wind.length) wind = [air(95, 0, 0.88), air(550, -0.6, 0.61), air(670, 0.6, 0.55)]
   const now = context.currentTime,
-    swell = Math.exp(-(((t - 0.55) * 5) ** 2))
-  const rumble = Math.sin(t * Math.PI) ** 2
+    swell = Math.exp(-(((t - 0.34) * 11) ** 2)) + 0.68 * Math.exp(-(((t - 0.716) * 12) ** 2))
+  const rumble = 0.45 * Math.sin(t * Math.PI) ** 2 + 0.52 * swell
   wind.forEach((v, i) => {
     v.frequency.setTargetAtTime(i ? 380 + 980 * swell + 170 * i : 62 + 119 * rumble, now, 0.064)
     v.gain.setTargetAtTime(i ? 0.39 * swell : 0.96 * rumble, now, 0.055)

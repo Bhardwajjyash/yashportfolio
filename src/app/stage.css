@@ -1,10 +1,12 @@
-/* One continuous camera move from deep space to Hisar. */
+/* One continuous camera move from the galaxies to Earth. */
 .studio {
   height: 245svh;
   position: relative;
   color: #fafcff;
   background: #020408;
   --name: 1;
+  --arrival: 1;
+  --role: 1;
   --place: 0;
   --zoom: 0;
   --pull: 0;
@@ -266,7 +268,8 @@
   opacity: var(--place);
 }
 .origin h2 {
-  font: 850 min(10vw, 17svh)/1 var(--display);
+  white-space: nowrap;
+  font: 850 min(7.65vw, 14svh)/1 var(--display);
   letter-spacing: -0.066em;
   margin: 0.12em 0 0.18em;
 }
@@ -350,12 +353,24 @@
 .corona {
   inset: 15%;
   border-radius: 50%;
-  background: radial-gradient(circle at 46% 60%, #010206 51%, #081421 68%, #9edbff 73%);
-  box-shadow:
-    inset 0 1px 2px #bef7ff,
-    0 -2px 9px #82faff99,
-    0 -9px 44px #0069d980;
-  animation: transit 5s linear infinite;
+  background: none;
+  border: 1px solid #96d0fb4d;
+  animation: transit 4s linear infinite;
+}
+.corona:before,
+.corona:after {
+  content: '';
+  position: absolute;
+  inset: -15% 10%;
+  border-radius: 50%;
+  border: 1px solid #70dfff87;
+  rotate: 38deg;
+  box-shadow: inset 0 1px 3px #00aaff4d;
+}
+.corona:after {
+  rotate: -38deg;
+  inset: -10% 15%;
+  border-color: #d7edff66;
 }
 .corona i {
   position: absolute;
@@ -400,7 +415,7 @@
   .studio:not([data-phase='ready']) .identity {
     visibility: hidden;
   }
-  .studio[data-phase='flight'] .identity {
+  .studio[data-phase='flight'].landing .identity {
     visibility: visible;
   }
   .loader {
@@ -565,12 +580,62 @@
 }
 @keyframes deck-in {
   from {
-    translate: 0 12px;
     opacity: 0;
   }
 }
 @media (max-aspect-ratio: 0.96) {
   .bearing {
     width: min(37vw, 22svh);
+  }
+}
+
+.identity h1 b {
+  font: inherit;
+  letter-spacing: inherit;
+  display: inline-block;
+  --step: clamp(0, calc(var(--arrival) * 2.22 - var(--index) * 0.109), 1);
+  --remaining: calc(1 - var(--step));
+  opacity: var(--step);
+  transform-origin: center bottom;
+  transform: perspective(750px)
+    translate3d(calc(var(--remaining) * 0.12em), calc(var(--remaining) * 0.54em), 0)
+    rotateX(calc(-92deg * var(--remaining))) rotateZ(calc(-7deg * var(--remaining)));
+}
+.identity .role {
+  opacity: var(--role);
+  translate: 0 calc((1 - var(--role)) * 20px);
+}
+.identity .role:before,
+.identity .role:after {
+  scale: var(--role) 1;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .studio:not([data-phase='ready']) .poster {
+    display: none;
+  }
+  .top .home,
+  .top nav,
+  .top .outline {
+    transition:
+      opacity 0.65s var(--ease),
+      translate 0.65s var(--ease);
+  }
+  body:has(.studio:not(.landing):not([data-phase='ready']))
+    .top
+    :is(.home, nav, .outline):not(:focus-within) {
+    opacity: 0;
+    translate: 0 -18px;
+    pointer-events: none;
+  }
+  .origin h2 {
+    clip-path: inset(0 0 calc(100% * (1 - var(--place))) 0);
+    padding-bottom: 0.1em;
+    translate: 0 calc(25px * (1 - var(--place)));
+  }
+  .origin p {
+    translate: calc(-50px * (1 - var(--place))) 0;
+  }
+  .origin .actions {
+    translate: 0 calc((1 - var(--zoom)) * 56px);
   }
 }

@@ -99,7 +99,6 @@ export default function AcademicGrowthChart() {
             className="point"
             key={r.short}
             style={{ left: (i * 100) / (rows.length - 1) + '%', '--y': y(values[i]) }}
-
             aria-pressed={i === active}
             onPointerEnter={(e) => {
               if (e.pointerType === 'mouse') select(i)

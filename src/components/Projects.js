@@ -1,3 +1,4 @@
+import ArchiveSketch from './ArchiveSketch'
 import Image from 'next/image'
 import Link from 'next/link'
 import { projects, casePath } from '@/data/projects'
@@ -99,6 +100,7 @@ export default function Projects() {
           <Link key={p.slug} href={casePath(p)} data-case="" className="archive-row">
             <span className="mono">{String(featured.length + i + 1).padStart(2, '0')}</span>
             {p.name}
+            <ArchiveSketch slug={p.slug} />
             <span>{p.category}</span>
             <Arrow />
           </Link>

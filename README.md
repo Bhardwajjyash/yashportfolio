@@ -1,10 +1,10 @@
-# Yash Bhardwaj · From orbit to Hisar
+# Yash Bhardwaj · From the Milky Way to Earth
 
 [Portfolio](https://bhardwajjyash.vercel.app/) · [RowTwine case study](https://bhardwajjyash.vercel.app/projects/rowtwine) · [Verification notes](docs/verification.md)
 
 ![Portfolio opening with Earth, the Moon and the International Space Station](docs/home.webp)
 
-An eclipse opens onto a fast approach through stars and drifting clouds. Scroll to turn Earth towards Hisar, explore seven software projects and follow my academic progress at BPIT. The MacBook only appears after a visitor opens a project.
+The opening moves from a field of galaxies through a spiral arm of the Milky Way. A cloud bank clears to reveal the solar system, then the camera closes in on Earth and the title unfolds. Scroll to meet me, explore seven software projects and follow my academic progress at BPIT. The MacBook only appears after a visitor opens a project.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ npm start
 
 ## Explore
 
-- **Home** uses my original space theme, cyan accents, Orbitron headings and Hisar coordinates. An eclipse tracks the completed scene import and five decoded maps. Skip the flight by scrolling, pressing Escape or choosing Skip intro. Replay from the bottom right of the opening scene. The Sun follows the system clock. The Moon and ISS follow illustrative orbits with exaggerated sizes and speeds.
+- **Home** uses my original space theme, cyan accents and Orbitron headings. The loading ring tracks the completed scene import and five decoded maps. Skip the flight by scrolling, pressing Escape or choosing Skip intro. Replay from the bottom right of the opening scene. The Sun follows the system clock. The Milky Way, solar system, Moon and ISS are illustrative. Orbital paths, planet sizes and speeds are compressed to keep each object legible.
 - **Work** features RowTwine, BhejaFry and SAMS. Yash.Album, Foggy Vehicle Detection, Plant Disease CNN and Produtrix are in the archive. Wide screens use vertical scrolling to pan between projects. The selector buttons jump directly to a project. Smaller screens and reduced motion use a vertical list.
 - **Project pages** have individual URLs. A closed MacBook rotates into view, opens on its hinge and shows a boot animation before displaying the selected project. Skip with Escape, replay the sequence, or drag the chassis with a mouse and use Reset view. Case study jumps straight to the written walkthrough.
 - **Academic growth** plots all six CGPAs. Switch to semester or annual GPA, then hover, tap or focus a point to inspect marks, subjects and credits. The grade distribution and individual distinctions follow the plot.
@@ -33,7 +33,7 @@ npm start
 - **Audio** starts off. The explicit toggle enables original filtered noise shaped by the flight, hinge and boot animation. Muting or hiding the page fades the sound. The site works silently.
 - **Contact** provides a real email link and copy button, direct social profiles and the résumé. There is no form service to configure.
 
-[Flight](docs/flight.webp) · [Hisar](docs/hisar.webp) · [Work](docs/work.webp) · [CGPA](docs/growth.webp) · [Mobile home](docs/mobile.webp) · [Project boot](docs/boot.webp) · [RowTwine on desktop](docs/rowtwine.webp) · [Mobile project](docs/project-mobile.webp)
+[Galaxies](docs/galaxies.webp) · [Flight](docs/flight.webp) · [Solar system](docs/solar-system.webp) · [About](docs/about.webp) · [Work](docs/work.webp) · [Archive](docs/archive.webp) · [CGPA](docs/growth.webp) · [Mobile home](docs/mobile.webp) · [Project boot](docs/boot.webp) · [RowTwine on desktop](docs/rowtwine.webp) · [Mobile project](docs/project-mobile.webp)
 
 ## Content and maintenance
 
@@ -44,6 +44,7 @@ npm start
 | `src/data/academics.js` | Existing semester and annual records, grades and distinctions |
 | `src/app/projects/[slug]/page.js` | Static routes, case studies, metadata and next project |
 | `src/lib/studioController.js`, `orbitClient.js`, `orbit.worker.js` and `orbitScene.js` | Flight, scroll, projection, rendering and fallbacks |
+| `src/lib/galaxies.js` and `solarSystem.js` | Spiral discs, star particles, planets, rings, asteroid belt and camera approach |
 | `src/lib/solar.js`, `surface.js`, `sky.js` and `station.js` | Sun position, terrain, clouds, stars and ISS geometry |
 | `src/components/Reel.js` and `AcademicGrowthChart.js` | Project movement and academic records |
 | `src/components/ProjectStage.js` | Screen content and project controls |
@@ -78,7 +79,7 @@ The existing Next.js deployment can build with `npm run build`. The homepage, pr
 
 ## Assets and credits
 
-- The portrait, résumé, project details and existing device emblem come from the original portfolio. The emblem is an Apple trademark used to identify the device. The personal YB monogram, orbital paths, ISS model, star field, procedural dust, shaders, laptop geometry and interface sounds were made for this design.
+- The portrait, résumé, project details and existing device emblem come from the original portfolio. The emblem is an Apple trademark used to identify the device. The personal YB monogram, spiral galaxies, procedural planets, orbital paths, ISS model, star field, procedural dust, shaders, laptop geometry and interface sounds were made for this design.
 - The globe was rendered from the original portfolio's three-globe [day](https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg) and [night](https://unpkg.com/three-globe/example/img/earth-night.jpg) maps. See [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-2002/) for the Earth imagery and credits. The [cloud mask](https://github.com/mrdoob/three.js/blob/r168/examples/textures/planets/earth_clouds_1024.png) and [Moon](https://github.com/mrdoob/three.js/blob/r168/examples/textures/planets/moon_1024.jpg) are local WebP derivatives of the Three.js examples referenced by the original scene. Solar lighting uses the [NOAA fractional-year approximation](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) and updates every 30 seconds. Terrain, nighttime lights and weather are illustrative imagery.
 - The screenshots are captures of the linked applications. Their branding belongs to the respective projects. No reference-site artwork or music is included.
 - Orbitron, Geist and IBM Plex Mono are served locally through Fontsource under the SIL Open Font License. Three.js uses the MIT license. Copies are in [public/licenses](public/licenses).

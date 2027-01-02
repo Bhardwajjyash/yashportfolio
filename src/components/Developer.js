@@ -66,7 +66,7 @@ export default function Developer() {
           />
           <figcaption className="mono between">
             <span>Yash Bhardwaj</span>
-            <span>Hisar, India</span>
+            <span>B.Tech · IT</span>
           </figcaption>
         </figure>
         <div className="bio">

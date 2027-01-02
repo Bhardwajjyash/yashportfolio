@@ -10,7 +10,9 @@ export function startRenderer(canvas, pin, state, { progress, ready, fail, signa
     const lite = size.width < 820 && ['day', 'night', 'dust'].includes(name)
     return [name, '/orbit/' + name + (lite ? '-small' : '') + '.webp']
   })
-  const mark = ([x, y]) => {
+  const mark = (point) => {
+    if (!point) return
+    const [x, y] = point
     pin.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'
   }
   if (

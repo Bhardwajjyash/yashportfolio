@@ -60,6 +60,24 @@ export default function Reel({ children, names }) {
         options,
       ),
     )
+    slides.forEach((slide) => {
+      const artwork = slide.querySelector('.art-link')
+      function tilt(e) {
+        if (e.pointerType !== 'mouse' || !wide.matches) return
+        const box = artwork.getBoundingClientRect()
+        artwork.style.setProperty('--mx', (e.clientX - box.left) / box.width - 0.5)
+        artwork.style.setProperty('--my', (e.clientY - box.top) / box.height - 0.5)
+      }
+      artwork.addEventListener('pointermove', tilt, options)
+      artwork.addEventListener(
+        'pointerleave',
+        () => {
+          artwork.style.removeProperty('--mx')
+          artwork.style.removeProperty('--my')
+        },
+        options,
+      )
+    })
     const observer = new ResizeObserver(resize)
     observer.observe(reel)
     window.addEventListener('scroll', schedule, { passive: true, ...options })

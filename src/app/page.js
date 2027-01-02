@@ -7,7 +7,6 @@ import Contact from '@/components/Contact'
 export default function Home() {
   return (
     <main id="main">
-      <link rel="preload" href="/earth.webp" as="image" fetchPriority="high" />
       <div id="top" />
       <Studio />
       <Projects />

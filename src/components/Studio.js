@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { Arrow, Mark, Resume } from './Marks'
 import { mountStudio } from '@/lib/studioController'
 
-function Eclipse() {
+function StarLoader() {
   return (
     <div className="loader" aria-hidden="true">
       <div className="loader-sky" />
@@ -18,16 +18,28 @@ function Eclipse() {
         <Mark />
       </div>
       <div className="loading mono">
-        Loading orbit <span>00%</span>
+        Loading stars <span>00%</span>
       </div>
     </div>
+  )
+}
+
+function Name({ word, start }) {
+  return (
+    <span aria-hidden="true">
+      {Array.from(word, (letter, index) => (
+        <b key={index} style={{ '--index': index + start }}>
+          {letter}
+        </b>
+      ))}
+    </span>
   )
 }
 
 function Clock() {
   return (
     <span className="clock" suppressHydrationWarning>
-      India · IST
+      IST
     </span>
   )
 }
@@ -56,7 +68,7 @@ export default function Studio() {
         <div className="mask" />
         <div className="identity">
           <h1 aria-label="Yash Bhardwaj">
-            <span>Yash</span> <span>Bhardwaj</span>
+            <Name word="Yash" start={0} /> <Name word="Bhardwaj" start={4} />
           </h1>
           <div className="role mono">Software developer</div>
         </div>
@@ -71,12 +83,12 @@ export default function Studio() {
             <span>6 semesters · 9.00 peak SGPA</span>
           </a>
           <a className="descend" href="#inside">
-            Scroll to Hisar <i />
+            Scroll to explore <i />
           </a>
           <div className="local">
             <a href="#inside">
               <i />
-              Hisar, India <Clock />
+              Local time <Clock />
             </a>
             <button type="button" className="replay js-only">
               <svg
@@ -95,16 +107,13 @@ export default function Studio() {
           </div>
         </div>
         <div className="origin" id="origin">
-          <div className="mono">29° 08′ 57″ N &nbsp; / &nbsp; 75° 43′ 18″ E</div>
+          <div className="mono">About me</div>
           <h2>
-            Hisar<span>.</span>
+            I’m Yash<span>.</span>
           </h2>
-          <div className="mono">
-            Haryana, India &nbsp; <Clock />
-          </div>
           <p>
-            I’m Yash, a software developer from Hisar studying IT in New Delhi. I build multiplayer
-            games, data tools and computer vision projects.
+            I’m a software developer studying IT at BPIT in New Delhi. I build tools that keep data on
+            your device, games you can play with friends and computer vision projects.
           </p>
           <div className="actions">
             <a className="pill" href="#work-section">
@@ -113,7 +122,7 @@ export default function Studio() {
             <Resume className="link">Résumé</Resume>
           </div>
         </div>
-        <Eclipse />
+        <StarLoader />
         <button type="button" className="skip-intro mono js-only">
           Skip intro <Arrow dir="right" />
         </button>

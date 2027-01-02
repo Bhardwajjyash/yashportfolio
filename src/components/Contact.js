@@ -43,7 +43,7 @@ export default function Contact() {
     <footer className="block contact" id="contact-section">
       <div className="between">
         <Chapter index="04">Contact</Chapter>
-        <span className="mono">Hisar, IN &nbsp; {time}</span>
+        <span className="mono">Local time &nbsp; {time}</span>
       </div>
       <h2>
         Get in

@@ -796,3 +796,92 @@ body:has(.case) {
 .about .profile img {
   transition: filter 0.6s var(--ease);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pan .art-link:hover .shot {
+    transform: rotateX(calc(-14deg * var(--my, 0))) rotateY(calc(17deg * var(--mx, 0))) scale(1.046);
+    transition-duration: 0.28s;
+  }
+  .pan .print {
+    translate: calc(var(--mx, 0) * -4%) calc(var(--my, 0) * -6%);
+    transition: translate 0.56s var(--ease);
+  }
+  .pan .open-art {
+    translate: calc(24px * var(--mx, 0)) calc(24px * var(--my, 0));
+    transition:
+      translate 0.44s var(--ease),
+      scale 0.4s;
+  }
+  .point[aria-pressed='true'] i:after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    animation: locate 1.8s ease-out infinite;
+  }
+  .skills details[open] p,
+  .skills details[open] a {
+    animation: expand-note 0.48s var(--ease) both;
+  }
+  @keyframes expand-note {
+    from {
+      opacity: 0;
+      translate: -12px 5px;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+      clip-path: inset(-6px);
+    }
+  }
+  @media (min-width: 960px) {
+    @supports (animation-timeline: view()) {
+      .bio time,
+      .skills summary small {
+        animation: ink-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 22%;
+      }
+      @keyframes ink-in {
+        from {
+          clip-path: inset(-6px 100% -6px -6px);
+        }
+        to {
+          clip-path: inset(-6px);
+        }
+      }
+    }
+  }
+}
+
+.sketch {
+  display: none;
+}
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .archive-row .sketch {
+    display: block;
+    position: absolute;
+    right: 26%;
+    height: 79%;
+    width: 10%;
+    color: #9af8ff;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px #12cdff72);
+  }
+  .sketch path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 0.4s var(--ease),
+      opacity 0.32s;
+  }
+  .archive-row:is(:hover, :focus-visible) .sketch path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition-duration: 0.88s, 0.3s;
+    transition-delay: calc(var(--line) * 0.11s);
+  }
+}

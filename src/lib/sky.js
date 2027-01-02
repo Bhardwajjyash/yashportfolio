@@ -28,11 +28,11 @@ void main(){
   vec3 cool = vec3(.17,.47,.81);
   vec3 warm = vec3(1.,.64,.38);
   vec3 tint = mix(cool,warm,smoothstep(.16,.86,b-.22*uv.x));
-  vec3 color = tint*veil*(.24+.62*depth);
+  vec3 color = tint*veil*(.21+.26*depth);
   float hole = smoothstep(.015,.69,r);
   float smoke = (whorl*.92 + .22*pow(c,3.))*(.07+hole);
   color += (tint+.25) * smoke * rush*1.04;
-  color += (vec3(.3,.64,1.)*rush+.58*depth*warm)*exp(-r*5.2);
+  color += (vec3(.3,.64,1.)*rush+.17*depth*warm)*exp(-r*5.2);
   // Faster pockets of ice and mist briefly pass between the stars and the lens.
     float z = fract(travel*2.2 + .15);
     vec2 swirl = turn(-.66)*uv*(.41*(1.-z)+.006)+.82 - wind*2.;
@@ -41,6 +41,25 @@ void main(){
     color += vec3(.8,.91,1.) * layer * rush * fog * (.04 + hole*.68);
     color *= 1.-smoothstep(1.,2.4,r)*.84;
   gl_FragColor = vec4(color,1.);
+}`
+
+const mist = `varying vec2 screen;
+uniform sampler2D dust;
+uniform float flight,aspect;
+void main(){
+  vec2 p=screen*vec2(aspect,1.);
+  float t=(flight-.26)/.22;
+  float d=1.-t;
+  vec2 w=vec2(.16*t,-.06*t);
+  float a=texture2D(dust,p*(d*.51+.03)+w+.45).r;
+  float b=texture2D(dust,p*(d*.24+.058)+w.yx+.23+.054*a).r;
+  float gas=smoothstep(.28,1.04,.54*a+.88*b);
+  float center=exp(-dot(p,p)*1.84);
+  float cloud=smoothstep(.269,.38,flight)*(1.-smoothstep(.402,.474,flight));
+  float mask=smoothstep(.366,.386,flight)*(1.-smoothstep(.396,.414,flight));
+  vec3 col=mix(vec3(.055,.112,.225),vec3(.64,.81,.94),gas)+vec3(.48,.32,.16)*center;
+  float alpha=mix(gas*cloud,1.,mask);
+  gl_FragColor=vec4(col,alpha);
 }`
 
 const streaks = `
@@ -71,6 +90,7 @@ export function makeSky(scene, texture, small) {
     roll: { value: 0 },
     time: { value: 0 },
     aspect: { value: 1 },
+    flight: { value: 0 },
     rush: { value: 0 },
     pan: { value: new T.Vector2() },
   }
@@ -119,7 +139,24 @@ export function makeSky(scene, texture, small) {
   stars.frustumCulled = false
   stars.renderOrder = -9
   scene.add(stars)
-  return (travel, roll, rush, time, aspect, x, y) => {
+  // An opaque instant in a very close cloud masks the interstellar change of scale.
+  const cloudBank = new T.Mesh(
+    panel.geometry,
+    new T.ShaderMaterial({
+      uniforms,
+      vertexShader: flat,
+      fragmentShader: mist,
+      depthTest: false,
+      depthWrite: false,
+      transparent: true,
+    }),
+  )
+  cloudBank.frustumCulled = false
+  cloudBank.renderOrder = 99
+  scene.add(cloudBank)
+  return (travel, roll, rush, time, aspect, x, y, flight) => {
+    uniforms.flight.value = flight
+    cloudBank.visible = flight > 0.264 && flight < 0.475
     uniforms.travel.value = travel
     uniforms.roll.value = roll
     uniforms.rush.value = rush

@@ -17,36 +17,37 @@ The production build was served on loopback and tested in headless Microsoft Edg
 
 320 × 568, 360 × 800, 375 × 667, 390 × 844, 412 × 915, 430 × 932, 768 × 1024, 820 × 1180, 1024 × 768, 1280 × 720, 1366 × 768, 1440 × 900, 1536 × 864, 1920 × 1080, 2560 × 1440, 3440 × 1440, 844 × 390 and 960 × 620. These are viewport checks, not benchmarks on physical devices.
 
-## Earth and project checks
+## Flight, Earth and project checks
 
-- Simulated noon and midnight in India in the browser and compared the day surface, night lights and Hisar position. Checked the sign of the solar elevation at both times across the seasons, including February 29. The clock and Sun use the visitor’s system time. The weather, Moon and ISS are artistic approximations.
+- Inspected the galaxies, spiral-arm acceleration, cloud crossing, solar system, globe approach and title reveal at controlled points on desktop and mobile. Watched the production build with real timing, checked replay and skip, and confirmed the first scroll introduces Yash. The opening and scroll prompt omit the hometown label.
+- Simulated noon and midnight in India in the browser and compared the day surface, night lights and projected position. Checked the sign of the solar elevation at both times across the seasons, including February 29. The clock and Sun use the visitor’s system time. The weather, Moon and ISS are artistic approximations.
 - Exercised the worker and the on-page renderer. Checked the phone requests for the lighter map set, skipped the opening, replayed it, scrolled out of the flight and forced context loss in the on-page renderer. Checked that the reduced-motion and scripting-disabled layouts expose the introduction and work without the loader.
-- Followed the Hisar marker to Work. Used the desktop project selectors, the keyboard command menu, the phone menu and direct anchors. Reviewed the six CGPAs, the six SGPAs, marks for semester three, the three annual scores and the visible line on both screen sizes.
+- Followed the personal introduction to Work. Used the desktop project selectors, the keyboard command menu, the phone menu and direct anchors. Reviewed the six CGPAs, the six SGPAs, marks for semester three, the three annual scores and the visible line on both screen sizes.
 - Opened RowTwine from the gallery, checked the 1550 × 969 viewport, replayed the device entrance and returned to the project gallery. These tests use the existing project screens. No external accounts or forms were submitted.
 
 ## Local Lighthouse measurements
 
-Lighthouse 13.9.1 with mobile defaults, using the production build on loopback. These are lab results on one Windows machine. A full intro includes the 4.05-second flight after map loading. The paint metrics do not measure the end of that flight.
+Lighthouse 13.9.1 with mobile defaults, using the production build on loopback. These are lab results on one Windows machine. A full intro includes the 8.25-second flight after map loading. The paint metrics do not measure the end of that flight.
 
-| Measure | Before background rendering | With worker and lighter phone maps |
+| Measure | Earlier galaxy build | Final build |
 | --- | ---: | ---: |
-| Performance | 62 | 96 |
+| Performance | 86 | 88 |
 | Accessibility | 100 | 100 |
 | Best practices | 100 | 100 |
 | SEO | 100 | 100 |
-| First contentful paint | 1.5 s | 1.1 s |
-| Largest contentful paint | 2.4 s | 2.4 s |
-| Total blocking time | 4,490 ms | 150 ms |
-| Cumulative layout shift | 0 | 0.001 |
-| Speed index | 6.2 s | 2.4 s |
+| First contentful paint | 1.1 s | 1.2 s |
+| Largest contentful paint | 1.1 s | 1.2 s |
+| Total blocking time | 540 ms | 460 ms |
+| Cumulative layout shift | 0 | 0 |
+| Speed index | 3.2 s | 3.3 s |
 
-The worker run was measured before a final screen-reader label adjustment. Mobile textures total about 584 KB versus 1.50 MB for the desktop set. Results will vary with network, GPU and system load.
+Mobile textures total about 584 KB versus 1.50 MB for the desktop set. Results will vary with network, GPU and system load.
 
 ## Visual review
 
-[Home](home.webp) · [Mobile home](mobile.webp) · [Boot](boot.webp) · [RowTwine](rowtwine.webp) · [Mobile project](project-mobile.webp) · [Flight](flight.webp) · [Hisar](hisar.webp) · [Work](work.webp) · [Academic growth](growth.webp)
+[Home](home.webp) · [Mobile home](mobile.webp) · [Boot](boot.webp) · [RowTwine](rowtwine.webp) · [Mobile project](project-mobile.webp) · [Galaxies](galaxies.webp) · [Flight](flight.webp) · [Solar system](solar-system.webp) · [About](about.webp) · [Work](work.webp) · [Archive](archive.webp) · [Academic growth](growth.webp)
 
-The close-up follows a projected point on the sphere. The star field, fog, ISS geometry, motion paths and grade plot are generated for this portfolio. The reference pass included [Orchestrated](https://orchestrated.nl/), [UZU](https://nzn.co.jp/en/), [Frantz Lamothe](https://frantz-lamothe.com/) and [JAB.DEV](https://www.joseadrianbuctuanon.dev/). The opening, gallery pacing and immediate navigation take inspiration from those examples. All project screens remain Yash’s own.
+The close-up follows a projected point on the sphere. The spiral galaxies, solar system, star field, fog, ISS geometry, motion paths and grade plot are generated for this portfolio. The reference pass included [Orchestrated](https://orchestrated.nl/), [UZU](https://nzn.co.jp/en/), [Frantz Lamothe](https://frantz-lamothe.com/) and [JAB.DEV](https://www.joseadrianbuctuanon.dev/). The opening, gallery pacing and immediate navigation take inspiration from those examples. All project screens remain Yash’s own.
 
 ## Design research
 

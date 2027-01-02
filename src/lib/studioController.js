@@ -2,6 +2,7 @@ import { startRenderer } from './orbitClient'
 import { sunlight } from './solar'
 import { flightAudio } from './soundEngine'
 
+const duration = 8250
 const smooth = (t, lo, hi) => {
   const u = Math.max(0, Math.min(1, (t - lo) / (hi - lo)))
   return u * u * (3 - 2 * u)
@@ -60,14 +61,19 @@ export function mountStudio(root) {
   }
   function position() {
     const t = state.scroll
-    const appear = smooth(state.flight, 0.78, 1)
+    const appear = smooth(state.flight, 0.824, 0.906)
+    stage.style.setProperty('--arrival', smooth(state.flight, 0.825, 1))
+    stage.style.setProperty('--role', smooth(state.flight, 0.95, 1))
+    root.classList.toggle('landing', state.flight >= 0.824)
     stage.style.setProperty('--name', appear * (1 - smooth(t, 0.015, 0.26)))
     stage.style.setProperty('--pull', smooth(t, 0, 0.32))
     stage.style.setProperty('--place', smooth(t, 0.36, 0.7))
     stage.style.setProperty('--zoom', smooth(t, 0.015, 0.87))
     stage.style.setProperty('--pin', smooth(state.flight, 0.9, 1) * smooth(t, 0.12, 0.48))
-    origin.inert = !reduce.matches && t < 0.48
-    deck.inert = t > 0.23 || state.flight < 1
+    const hideOrigin = !reduce.matches && t < 0.48
+    const hideDeck = t > 0.23 || state.flight < 1
+    if (origin.inert !== hideOrigin) origin.inert = hideOrigin
+    if (deck.inert !== hideDeck) deck.inert = hideDeck
   }
   function finish() {
     skipped = true
@@ -117,7 +123,7 @@ export function mountStudio(root) {
     last = now
     if (state.flight < 1 && model) {
       start ??= now
-      state.flight = Math.min(1, (now - start) / 4050)
+      state.flight = Math.min(1, (now - start) / duration)
       flightAudio(state.flight)
       if (state.flight === 1) finish()
     }
@@ -127,7 +133,9 @@ export function mountStudio(root) {
     state.y += (py - state.y) * move * 0.42
     state.scroll += (target - state.scroll) * move
     if (Math.abs(target - state.scroll) < 0.0006) state.scroll = target
-    if (state.flight < 1 || state.scroll !== target || state.scroll !== lastScroll) position()
+    // Until the title enters, only the worker needs a new frame.
+    const entering = state.flight >= 0.824 && state.flight < 1
+    if (entering || state.scroll !== target || state.scroll !== lastScroll) position()
     lastScroll = state.scroll
     if (model) {
       try {
@@ -166,7 +174,7 @@ export function mountStudio(root) {
       last = null
       flightAudio(null)
     } else {
-      if (start != null && state.flight < 1) start = performance.now() - 4050 * state.flight
+      if (start != null && state.flight < 1) start = performance.now() - duration * state.flight
       wake()
     }
   }
